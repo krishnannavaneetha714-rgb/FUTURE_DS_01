@@ -1,0 +1,42 @@
+/* FUTURE_DS_01 - shared design language
+   Both the landing page and the dashboard load this file. It holds everything
+   that must feel identical across the site: type, radii, spacing, button and
+   control shapes, focus, the brand mark and the theme switch.
+   Colours live in landing.css and dashboard.css, so each surface keeps its own identity. */
+:root{
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-s:8px;--r-m:12px;--r-l:18px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.15}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* brand mark: three rising bars, used in both headers */
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+.mark i{display:inline-flex;align-items:flex-end;gap:3px;width:26px;height:26px;padding:5px;border-radius:8px;background:var(--accent)}
+.mark i b{flex:1;border-radius:1.5px;background:var(--on-accent)}
+.mark i b:nth-child(1){height:45%}.mark i b:nth-child(2){height:75%}.mark i b:nth-child(3){height:100%}
+
+/* buttons: one shape everywhere */
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:700 14px/1 var(--font);padding:12px 18px;border-radius:var(--r-s);background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);transition:filter .2s,background .2s,transform .2s var(--ease),border-color .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--wash);filter:none;border-color:var(--accent)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+
+/* theme switch */
+.theme{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r-s);border:1px solid var(--line-strong);color:var(--mut);transition:color .2s,border-color .2s,background .2s}
+.theme:hover{color:var(--ink);border-color:var(--accent);background:var(--wash)}
+.theme svg{width:18px;height:18px}
+.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}
+:root[data-theme=dark] .theme .moon{display:none}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

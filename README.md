@@ -10,8 +10,8 @@
 | Task Number | Task 1 |
 | Task Name | Business Sales Performance Analytics |
 | Repository Name | FUTURE_DS_01 |
-| Developed By | YOUR NAME |
-| CIN ID | YOUR CIN ID |
+| Developed By | NAVANEETHA KRISHNAN C |
+| CIN ID | FIT/NOV267/DS24633 |
 
 ---
 
